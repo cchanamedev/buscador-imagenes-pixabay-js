@@ -8,7 +8,7 @@ Este proyecto forma parte de mi aprendizaje de JavaScript y está enfocado en la
 
 ## 🚀 Demo
 
-🔗 [Ver aplicación en GitHub Pages](https://codeyotedev.github.io/buscador-imagenes-pixabay-js/)
+🔗 [Ver aplicación en GitHub Pages](https://cchanamedev.github.io/buscador-imagenes-pixabay-js/)
 
 > La búsqueda requiere una clave válida de Pixabay.
 
@@ -110,7 +110,7 @@ buscador-imagenes-pixabay-js/
 1. Clona el repositorio:
 
    ```bash
-   git clone https://github.com/codeyotedev/buscador-imagenes-pixabay-js.git
+   git clone https://github.com/cchanamedev/buscador-imagenes-pixabay-js.git
    ```
 
 2. Accede a la carpeta:
