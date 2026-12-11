@@ -1,10 +1,8 @@
-# 🖼️ Buscador de Imágenes Pixabay
+# 🔎 Buscador de Imágenes con Pixabay
 
-Aplicación web desarrollada con **HTML5, CSS3 y JavaScript** que permite buscar imágenes utilizando la API de Pixabay.
+Aplicación web desarrollada con **HTML5, CSS3, Tailwind CSS y JavaScript** que permite buscar imágenes utilizando la API de Pixabay. Los resultados se muestran en una galería dinámica con información de cada imagen y un sistema de paginación.
 
-Los usuarios pueden ingresar un término de búsqueda, visualizar imágenes relacionadas y navegar entre diferentes páginas de resultados.
-
-Este proyecto forma parte de mi aprendizaje de JavaScript y está enfocado en la práctica del consumo de APIs externas, manipulación dinámica del DOM y uso de generadores para implementar paginación.
+Este proyecto forma parte de mi aprendizaje de JavaScript y está enfocado en reforzar la programación asíncrona mediante `async/await`, el consumo de APIs y el uso de generadores de JavaScript.
 
 ## 🚀 Demo
 
@@ -18,76 +16,104 @@ Este proyecto forma parte de mi aprendizaje de JavaScript y está enfocado en la
 
 ## ✨ Funcionalidades
 
-- **Buscar imágenes:** permite realizar búsquedas mediante palabras clave.
-- **Validar búsqueda:** comprueba que el usuario haya ingresado un término antes de realizar la consulta.
-- **Mostrar resultados dinámicos:** presenta las imágenes obtenidas desde Pixabay.
-- **Visualizar estadísticas:** muestra la cantidad de likes y visualizaciones de cada imagen.
-- **Ver imagen original:** permite abrir la imagen en su tamaño disponible mediante un enlace externo.
-- **Paginación dinámica:** genera los botones de navegación según la cantidad de resultados disponibles.
-- **Resultados por página:** muestra hasta 40 imágenes por consulta.
-- **Actualización de resultados:** permite cambiar de página sin recargar el documento.
-- **Mensajes de validación:** muestra alertas cuando el usuario intenta realizar una búsqueda sin ingresar un término.
+- **Búsqueda de imágenes:** permite buscar imágenes mediante palabras clave.
+- **Integración con Pixabay API:** obtiene imágenes a partir de los términos de búsqueda ingresados.
+- **Galería de imágenes:** muestra los resultados en una cuadrícula adaptable a diferentes dispositivos.
+- **Información de imágenes:** presenta la cantidad de likes y visualizaciones de cada imagen.
+- **Visualización de imagen original:** permite abrir la imagen en tamaño completo en una nueva pestaña.
+- **Paginación dinámica:** permite navegar entre los resultados mediante botones generados dinámicamente.
+- **Validación del formulario:** evita realizar búsquedas con campos vacíos.
+- **Manejo de errores:** gestiona posibles errores durante las solicitudes a la API mediante `try...catch`.
 
 ## 🛠️ Tecnologías utilizadas
 
-- **HTML5:** estructura de la aplicación y formulario de búsqueda.
+- **HTML5:** estructura de la aplicación.
 - **CSS3:** estilos personalizados.
-- **Tailwind CSS:** diseño de la interfaz mediante clases utilitarias.
+- **Tailwind CSS:** diseño adaptable y utilidades de estilos.
 - **JavaScript (ES6+):** lógica de la aplicación y manipulación del DOM.
-- **Fetch API:** comunicación con servicios externos.
-- **Pixabay API:** obtención de imágenes y estadísticas.
-- **Git y GitHub:** control de versiones y publicación del proyecto.
+- **Fetch API:** realización de solicitudes HTTP a Pixabay.
+- **Pixabay API:** servicio externo para la búsqueda y obtención de imágenes.
 
 ## 🧠 Conceptos de JavaScript aplicados
 
-- Manipulación del DOM con `querySelector`, `createElement` y `appendChild`.
-- Gestión de eventos con `addEventListener` y `onclick`.
-- Prevención del comportamiento predeterminado con `preventDefault()`.
-- Consumo de APIs externas mediante `fetch()`.
-- Programación asíncrona con promesas y `.then()`.
+- Programación asíncrona con `async/await`.
+- Promesas y funciones asíncronas.
+- Manejo de errores con `try...catch`.
+- Consumo de APIs mediante Fetch API.
 - Procesamiento de respuestas JSON.
-- Desestructuración de objetos.
-- Funciones flecha.
-- Template literals.
+- Manipulación del DOM.
+- Gestión de eventos con `addEventListener` y `onclick`.
+- Generadores de JavaScript mediante `function*` y `yield`.
+- Iteradores y método `next()`.
 - Métodos de arreglos como `forEach()`.
-- Generadores mediante `function*` y `yield`.
-- Iteración manual de generadores con `next()`.
-- Manejo de atributos `data-*` en elementos HTML.
-- Temporizadores con `setTimeout()`.
-- Manipulación de clases CSS con `classList`.
+- Desestructuración de objetos.
+- Template literals.
+- Generación dinámica de elementos HTML.
+- Validación de formularios.
+- Lógica de paginación.
+- Temporizadores mediante `setTimeout()`.
 
-## 🌐 API utilizada
+## 🌐 Integración con Pixabay API
 
-El proyecto utiliza **Pixabay API**, un servicio que permite acceder a imágenes y otros recursos multimedia.
+La aplicación utiliza la [API de Pixabay](https://pixabay.com/api/docs/) para realizar búsquedas de imágenes.
 
-Se implementa el siguiente endpoint:
+### Endpoint utilizado
 
-`https://pixabay.com/api/`
+```text
+https://pixabay.com/api/
+```
 
-Los parámetros utilizados son:
+### Parámetros principales
 
 | Parámetro | Descripción |
 |---|---|
-| `key` | Clave de autenticación de la API. |
-| `q` | Término de búsqueda. |
-| `per_page` | Cantidad de resultados por página (40). |
-| `page` | Número de página solicitada. |
+| `key` | Clave de acceso a la API de Pixabay. |
+| `q` | Término de búsqueda de imágenes. |
+| `per_page` | Cantidad de imágenes por página. |
+| `page` | Número de página de los resultados. |
 
-La respuesta proporciona información de las imágenes, incluyendo su URL de vista previa, imagen de mayor tamaño, likes y visualizaciones.
+La información obtenida permite mostrar:
 
-## 🔄 Paginación mediante generadores
+- URL de la imagen de vista previa.
+- URL de la imagen en tamaño completo.
+- Cantidad de likes.
+- Cantidad de visualizaciones.
 
-Uno de los conceptos principales del proyecto es la implementación de un generador de JavaScript para construir dinámicamente la paginación.
+## ⚙️ Instalación y ejecución
 
-```javascript
-function* crearPaginador(total) {
-    for (let i = 1; i <= total; i++) {
-        yield i;
-    }
-}
+### Requisitos
+
+- Navegador web actualizado.
+- Visual Studio Code (recomendado).
+- Extensión Live Server (recomendada).
+
+### 1. Clonar el repositorio
+
+```bash
+git clone https://github.com/cchanamedev/buscador-pixabay-async-await.git
 ```
 
-El generador produce los números de página de manera secuencial mediante `yield`, permitiendo recorrerlos utilizando `next()` y crear los controles de navegación dinámicamente.
+### 2. Acceder a la carpeta del proyecto
+
+```bash
+cd buscador-imagenes-pixabay-js
+```
+
+### 3. Configurar la API Key
+
+Crea una cuenta en Pixabay y obtén tu clave de acceso desde su [documentación oficial](https://pixabay.com/api/docs/).
+
+En el archivo `js/app.js`, configura tu clave:
+
+```javascript
+const key = 'TU_PIXABAY_API_KEY';
+```
+
+### 4. Ejecutar la aplicación
+
+Abre el archivo `index.html` directamente en tu navegador o utiliza la extensión Live Server de Visual Studio Code.
+
+No se requiere instalar dependencias adicionales ni iniciar un servidor backend.
 
 ## 📂 Estructura del proyecto
 
@@ -96,7 +122,7 @@ buscador-imagenes-pixabay-js/
 ├── css/
 │   ├── custom.css
 │   └── tailwind.min.css
-├── img/
+├── css/
 │   └── preview.png
 ├── js/
 │   └── app.js
@@ -105,39 +131,15 @@ buscador-imagenes-pixabay-js/
 └── README.md
 ```
 
-## ⚙️ Instalación y ejecución
-
-1. Clona el repositorio:
-
-   ```bash
-   git clone https://github.com/cchanamedev/buscador-imagenes-pixabay-js.git
-   ```
-
-2. Accede a la carpeta:
-
-   ```bash
-   cd buscador-imagenes-pixabay-js
-   ```
-
-3. Configura una clave válida de Pixabay en `js/app.js`:
-
-   ```javascript
-   const key = 'YOUR_API_KEY';
-   ```
-
-4. Abre `index.html` en tu navegador.
-
-No es necesario instalar dependencias adicionales ni configurar un servidor backend.
-
 ## 📌 Aprendizajes
 
-Este proyecto me permitió reforzar el consumo de APIs externas mediante Fetch API y el procesamiento de respuestas JSON.
+Este proyecto me permitió reforzar mis conocimientos sobre programación asíncrona en JavaScript mediante el uso de `async/await`, así como comprender el manejo de errores durante las solicitudes HTTP utilizando `try...catch`.
 
-También profundicé en el uso de generadores de JavaScript para controlar la iteración y construir una paginación dinámica, además de practicar la manipulación del DOM y la actualización de resultados sin recargar la página.
+Asimismo, practiqué la implementación de generadores para construir un sistema de paginación dinámica, fortaleciendo mis conocimientos sobre iteradores, manipulación del DOM e integración con APIs externas.
 
 ## 👨‍💻 Autor
 
-Proyecto desarrollado como parte de mi formación práctica en JavaScript y desarrollo web.
+Proyecto desarrollado como parte de mi proceso de aprendizaje y formación en JavaScript y desarrollo web.
 
 **Cristhian Chanamé**  
 Estudiante de Ingeniería de Software.
